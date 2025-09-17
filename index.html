@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm nang Suy Hô Hấp Cấp (Acute Respiratory Failure)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Watermark Styles */
+        section {
+            position: relative;
+            overflow: hidden; /* Keeps the watermark contained */
+        }
+        
+        section .table-container {
+            position: relative;
+            z-index: 2; /* Ensures table content is above the watermark */
+        }
+        
+        section::before {
+            content: 'TEAMDRCAT';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-size: clamp(3rem, 10vw, 8rem); /* Responsive font size */
+            font-weight: 900;
+            color: rgba(203, 213, 225, 0.5); /* Tailwind's slate-300 with opacity */
+            pointer-events: none;
+            z-index: 1;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 bg-white shadow-md p-6 sticky top-0 h-screen overflow-y-auto">
+            <div class="flex items-center mb-6">
+                <svg class="w-10 h-10 text-blue-600 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9.75v4.5m-2.25-3.75h4.5" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 17.25h16.5" />
+                </svg>
+                <h1 class="text-xl font-bold text-gray-900">SHH Cấp</h1>
+            </div>
+            <nav id="nav-menu">
+                <a href="#section-1" class="block py-2.5 px-4 rounded-lg transition duration-200 hover:bg-blue-50 hover:text-blue-600 font-medium">Đại cương & Định nghĩa</a>
+                <a href="#section-2" class="block py-2.5 px-4 rounded-lg transition duration-200 hover:bg-blue-50 hover:text-blue-600 font-medium">Sinh lý bệnh</a>
+                <a href="#section-3" class="block py-2.5 px-4 rounded-lg transition duration-200 hover:bg-blue-50 hover:text-blue-600 font-medium">Nguyên nhân</a>
+                <a href="#section-4" class="block py-2.5 px-4 rounded-lg transition duration-200 hover:bg-blue-50 hover:text-blue-600 font-medium">Triệu chứng</a>
+                <a href="#section-5" class="block py-2.5 px-4 rounded-lg transition duration-200 hover:bg-blue-50 hover:text-blue-600 font-medium">Chẩn đoán & Cận lâm sàng</a>
+                <a href="#section-6" class="block py-2.5 px-4 rounded-lg transition duration-200 hover:bg-blue-50 hover:text-blue-600 font-medium">Phân độ nặng</a>
+                <a href="#section-7" class="block py-2.5 px-4 rounded-lg transition duration-200 hover:bg-blue-50 hover:text-blue-600 font-medium">Xử trí</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-10">
+            <header class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-900">Cẩm Nang Suy Hô Hấp Cấp (Acute Respiratory Failure)</h1>
+                <p class="mt-2 text-lg text-gray-600">Tổng hợp chi tiết lý thuyết, nguyên nhân, chẩn đoán và xử trí theo hướng dẫn cập nhật.</p>
+            </header>
+            
+            <!-- Search Bar -->
+            <div class="mb-8">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm từ khóa trong các bảng..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+            </div>
+
+            <!-- Sections Container -->
+            <div class="space-y-12">
+                <!-- Section 1: Definition -->
+                <section id="section-1" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">I. Đại cương & Định nghĩa</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Hạng mục</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Nội dung chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-transparent divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50/75">
+                                    <td class="px-6 py-4 font-semibold align-top">1. Định nghĩa</td>
+                                    <td class="px-6 py-4">
+                                        <ul class="list-disc pl-5 space-y-2">
+                                            <li>Suy hô hấp (SHH) là tình trạng giảm cấp tính chức năng thông khí của bộ máy hô hấp và/hoặc chức năng trao đổi khí của phổi.</li>
+                                            <li>Hậu quả là giảm oxy máu, có thể kèm hoặc không kèm theo tăng CO₂ máu.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/75">
+                                    <td class="px-6 py-4 font-semibold align-top">2. Phân loại theo Khí máu</td>
+                                    <td class="px-6 py-4">
+                                        <ul class="list-disc pl-5 space-y-2">
+                                            <li><strong class="text-red-600">SHH Giảm Oxy máu (Loại I):</strong> PaO₂ < 60 mmHg khi thở khí phòng.</li>
+                                            <li><strong class="text-blue-600">SHH Tăng CO₂ máu (Loại II):</strong> PaCO₂ > 50 mmHg.</li>
+                                            <li><strong>SHH Hỗn hợp:</strong> Kết hợp cả hai tiêu chuẩn trên.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 2: Pathophysiology -->
+                <section id="section-2" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">II. Sinh lý bệnh</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                             <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Hạng mục</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Nội dung chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-transparent divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50/75">
+                                    <td class="px-6 py-4 font-semibold align-top">1. Cơ chế gây Giảm Oxy máu</td>
+                                    <td class="px-6 py-4">
+                                        <ul class="list-disc pl-5 space-y-2">
+                                            <li><strong>Giảm FiO₂:</strong> Giảm nồng độ oxy trong khí thở vào (ví dụ: lên cao).</li>
+                                            <li><strong>Giảm thông khí phế nang:</strong> Không đủ không khí vào phế nang.</li>
+                                            <li><strong>Rối loạn V/Q:</strong> Bất tương xứng giữa thông khí (Ventilation) và tưới máu (Perfusion).</li>
+                                            <li><strong>Shunt:</strong> Máu đi qua các vùng phổi không được thông khí (V/Q = 0).</li>
+                                            <li><strong>Giảm khuếch tán:</strong> Tổn thương màng phế nang-mao mạch cản trở trao đổi khí.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/75">
+                                    <td class="px-6 py-4 font-semibold align-top">2. Cơ chế gây Tăng CO₂ máu</td>
+                                    <td class="px-6 py-4">
+                                        <ul class="list-disc pl-5 space-y-2">
+                                            <li><strong>Giảm thể tích khí lưu thông (Vt):</strong> Thở nông.</li>
+                                            <li><strong>Giảm tần số thở:</strong> Thở chậm.</li>
+                                            <li><strong>Tăng khoảng chết:</strong> Vùng phổi được thông khí nhưng không được tưới máu (V/Q = ∞).</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Section 3: Etiology -->
+                <section id="section-3" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">III. Nguyên nhân</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Hệ cơ quan</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Nguyên nhân cụ thể</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-transparent divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Thần kinh trung ương</td><td class="px-6 py-4">Tổn thương/Ức chế trung tâm hô hấp: Chấn thương sọ não, TBMN, nhiễm trùng, ngộ độc (opioid, an thần).</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Thần kinh-cơ</td><td class="px-6 py-4">Yếu cơ hô hấp: Hội chứng Guillain-Barré, nhược cơ, chấn thương tủy cổ, ngộ độc phospho hữu cơ.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Thành ngực & Cơ hoành</td><td class="px-6 py-4">Bất thường cơ học: Mảng sườn di động, gù vẹo cột sống, béo phì nặng, cổ trướng căng.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Màng phổi</td><td class="px-6 py-4">Tràn khí màng phổi, tràn dịch màng phổi lượng lớn.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Đường dẫn khí</td><td class="px-6 py-4">Tắc nghẽn lan tỏa (Đợt cấp COPD, hen) hoặc khu trú (Dị vật, phù thanh quản).</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Nhu mô phổi</td><td class="px-6 py-4">Tổn thương phế nang: Viêm phổi, ARDS, đụng dập phổi, xẹp phổi.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Mạch máu phổi</td><td class="px-6 py-4">Thuyên tắc phổi (do huyết khối, khí, ối).</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Tim mạch</td><td class="px-6 py-4">Phù phổi cấp huyết động do suy tim trái, NMCT.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Section 4: Symptoms -->
+                <section id="section-4" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">IV. Triệu chứng Lâm sàng</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                             <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Loại dấu hiệu</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Mô tả</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-transparent divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Hô hấp</td><td class="px-6 py-4">Khó thở, thở nhanh (>25 l/p) hoặc chậm (<12 l/p), co kéo cơ hô hấp phụ, tím tái, vã mồ hôi.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Tuần hoàn</td><td class="px-6 py-4">Mạch nhanh (>120 l/p) hoặc chậm (<60 l/p, nguy kịch). Huyết áp tăng (giai đoạn đầu) hoặc tụt (nguy kịch).</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Thần kinh</td><td class="px-6 py-4">Kích động, lú lẫn (do thiếu oxy). Lơ mơ, ngủ gà, hôn mê (do tăng CO₂).</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 5: Diagnosis -->
+                 <section id="section-5" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">V. Chẩn đoán & Cận lâm sàng</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                             <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Xét nghiệm</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Vai trò và Kết quả gợi ý</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-transparent divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top text-red-600">Khí máu động mạch (ABG)</td><td class="px-6 py-4"><strong>Then chốt:</strong> Chẩn đoán xác định, phân loại, đánh giá mức độ. Kết quả: PaO₂ < 60 mmHg hoặc PaCO₂ > 50 mmHg.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">X-quang ngực</td><td class="px-6 py-4"><strong>Cơ bản:</strong> Định hướng nguyên nhân. Thấy hình ảnh đông đặc, tràn dịch, tràn khí, phù phổi, ARDS.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">SpO₂</td><td class="px-6 py-4"><strong>Theo dõi:</strong> SpO₂ < 90% là dấu hiệu cảnh báo, cần làm ngay ABG.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Điện tâm đồ (ECG)</td><td class="px-6 py-4">Tìm nguyên nhân tim mạch (NMCT) hoặc dấu hiệu tâm phế mạn.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">CTPA</td><td class="px-6 py-4"><strong>Tiêu chuẩn vàng</strong> chẩn đoán thuyên tắc phổi.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 6: Severity -->
+                <section id="section-6" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">VI. Phân độ nặng</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 text-sm searchable-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Chỉ số</th>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Nhẹ</th>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Trung bình</th>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider bg-orange-100">Nặng</th>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider bg-red-100">Nguy kịch</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-transparent divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">Lời nói</td><td>Câu dài</td><td>Thành câu</td><td class="bg-orange-50">Cụm từ</td><td class="bg-red-50">Từng từ / Im lặng</td></tr>
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">Tri giác</td><td>Tỉnh</td><td>Lo lắng</td><td class="bg-orange-50">Lú lẫn, ngủ gà</td><td class="bg-red-50">Hôn mê</td></tr>
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">Co kéo cơ HH</td><td>Không/Nhẹ</td><td>Rõ</td><td class="bg-orange-50">Rất nhiều</td><td class="bg-red-50">Thở nghịch thường</td></tr>
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">Tần số thở</td><td>16-20</td><td>>20</td><td class="bg-orange-50">25-35</td><td class="bg-red-50">>35 hoặc <10</td></tr>
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">Mạch (l/p)</td><td>60-90</td><td>100-120</td><td class="bg-orange-50">>120</td><td class="bg-red-50"><60, loạn nhịp</td></tr>
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">Huyết áp</td><td>Bình thường</td><td>Tăng nhẹ</td><td class="bg-orange-50">Tăng</td><td class="bg-red-50">Tụt / Trụy mạch</td></tr>
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">SpO₂ (%)</td><td>90-95</td><td><90</td><td class="bg-orange-50">85-87</td><td class="bg-red-50"><85</td></tr>
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">PaCO₂ (mmHg)</td><td><45</td><td>45-55</td><td class="bg-orange-50">55-65</td><td class="bg-red-50">>65</td></tr>
+                                <tr class="hover:bg-gray-50/75"> <td class="px-4 py-2 font-semibold">pH máu</td><td>>7.35</td><td>7.30-7.35</td><td class="bg-orange-50">7.25-7.30</td><td class="bg-red-50"><7.25</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 7: Management -->
+                <section id="section-7" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">VII. Xử trí</h2>
+                     <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                             <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Biện pháp</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Chi tiết và Chỉ định</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-transparent divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Khai thông đường thở</td><td class="px-6 py-4">Lấy dị vật, hút đờm, đặt canuyn. Ưu tiên hàng đầu.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Liệu pháp Oxy</td><td class="px-6 py-4">Mục tiêu SpO₂ > 90% (88-92% ở COPD). Sử dụng gọng kính, mask đơn giản, mask có túi dự trữ, hoặc HFNC.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top text-green-600">NPPV (BiPAP)</td><td class="px-6 py-4"><strong>Lựa chọn hàng đầu</strong> cho đợt cấp COPD và phù phổi cấp. Chỉ định khi toan hô hấp (pH < 7.35), mệt cơ.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top text-red-600">Thông khí xâm nhập</td><td class="px-6 py-4">Chỉ định khi SHH nguy kịch, NPPV thất bại/chống chỉ định, mất khả năng bảo vệ đường thở, ngừng thở.</td></tr>
+                                <tr class="hover:bg-gray-50/75"><td class="px-6 py-4 font-semibold align-top">Điều trị nguyên nhân</td><td class="px-6 py-4">Kháng sinh (nhiễm khuẩn), giãn phế quản (COPD/Hen), lợi tiểu (suy tim), dẫn lưu (tràn khí/dịch), giải độc.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 2: Pathophysiology -->
+                <section id="section-2" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">II. Sinh lý bệnh</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                             <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Hạng mục</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Nội dung chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold align-top">1. Cơ chế gây Giảm Oxy máu</td>
+                                    <td class="px-6 py-4">
+                                        <ul class="list-disc pl-5 space-y-2">
+                                            <li><strong>Giảm FiO₂:</strong> Giảm nồng độ oxy trong khí thở vào (ví dụ: lên cao).</li>
+                                            <li><strong>Giảm thông khí phế nang:</strong> Không đủ không khí vào phế nang.</li>
+                                            <li><strong>Rối loạn V/Q:</strong> Bất tương xứng giữa thông khí (Ventilation) và tưới máu (Perfusion).</li>
+                                            <li><strong>Shunt:</strong> Máu đi qua các vùng phổi không được thông khí (V/Q = 0).</li>
+                                            <li><strong>Giảm khuếch tán:</strong> Tổn thương màng phế nang-mao mạch cản trở trao đổi khí.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold align-top">2. Cơ chế gây Tăng CO₂ máu</td>
+                                    <td class="px-6 py-4">
+                                        <ul class="list-disc pl-5 space-y-2">
+                                            <li><strong>Giảm thể tích khí lưu thông (Vt):</strong> Thở nông.</li>
+                                            <li><strong>Giảm tần số thở:</strong> Thở chậm.</li>
+                                            <li><strong>Tăng khoảng chết:</strong> Vùng phổi được thông khí nhưng không được tưới máu (V/Q = ∞).</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Section 3: Etiology -->
+                <section id="section-3" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">III. Nguyên nhân</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Hệ cơ quan</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Nguyên nhân cụ thể</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Thần kinh trung ương</td><td class="px-6 py-4">Tổn thương/Ức chế trung tâm hô hấp: Chấn thương sọ não, TBMN, nhiễm trùng, ngộ độc (opioid, an thần).</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Thần kinh-cơ</td><td class="px-6 py-4">Yếu cơ hô hấp: Hội chứng Guillain-Barré, nhược cơ, chấn thương tủy cổ, ngộ độc phospho hữu cơ.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Thành ngực & Cơ hoành</td><td class="px-6 py-4">Bất thường cơ học: Mảng sườn di động, gù vẹo cột sống, béo phì nặng, cổ trướng căng.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Màng phổi</td><td class="px-6 py-4">Tràn khí màng phổi, tràn dịch màng phổi lượng lớn.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Đường dẫn khí</td><td class="px-6 py-4">Tắc nghẽn lan tỏa (Đợt cấp COPD, hen) hoặc khu trú (Dị vật, phù thanh quản).</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Nhu mô phổi</td><td class="px-6 py-4">Tổn thương phế nang: Viêm phổi, ARDS, đụng dập phổi, xẹp phổi.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Mạch máu phổi</td><td class="px-6 py-4">Thuyên tắc phổi (do huyết khối, khí, ối).</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Tim mạch</td><td class="px-6 py-4">Phù phổi cấp huyết động do suy tim trái, NMCT.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Section 4: Symptoms -->
+                <section id="section-4" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">IV. Triệu chứng Lâm sàng</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                             <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Loại dấu hiệu</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Mô tả</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Hô hấp</td><td class="px-6 py-4">Khó thở, thở nhanh (>25 l/p) hoặc chậm (<12 l/p), co kéo cơ hô hấp phụ, tím tái, vã mồ hôi.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Tuần hoàn</td><td class="px-6 py-4">Mạch nhanh (>120 l/p) hoặc chậm (<60 l/p, nguy kịch). Huyết áp tăng (giai đoạn đầu) hoặc tụt (nguy kịch).</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Thần kinh</td><td class="px-6 py-4">Kích động, lú lẫn (do thiếu oxy). Lơ mơ, ngủ gà, hôn mê (do tăng CO₂).</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 5: Diagnosis -->
+                 <section id="section-5" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">V. Chẩn đoán & Cận lâm sàng</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                             <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Xét nghiệm</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Vai trò và Kết quả gợi ý</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top text-red-600">Khí máu động mạch (ABG)</td><td class="px-6 py-4"><strong>Then chốt:</strong> Chẩn đoán xác định, phân loại, đánh giá mức độ. Kết quả: PaO₂ < 60 mmHg hoặc PaCO₂ > 50 mmHg.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">X-quang ngực</td><td class="px-6 py-4"><strong>Cơ bản:</strong> Định hướng nguyên nhân. Thấy hình ảnh đông đặc, tràn dịch, tràn khí, phù phổi, ARDS.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">SpO₂</td><td class="px-6 py-4"><strong>Theo dõi:</strong> SpO₂ < 90% là dấu hiệu cảnh báo, cần làm ngay ABG.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Điện tâm đồ (ECG)</td><td class="px-6 py-4">Tìm nguyên nhân tim mạch (NMCT) hoặc dấu hiệu tâm phế mạn.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">CTPA</td><td class="px-6 py-4"><strong>Tiêu chuẩn vàng</strong> chẩn đoán thuyên tắc phổi.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 6: Severity -->
+                <section id="section-6" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">VI. Phân độ nặng</h2>
+                    <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 text-sm searchable-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Chỉ số</th>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Nhẹ</th>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Trung bình</th>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider bg-orange-100">Nặng</th>
+                                    <th class="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider bg-red-100">Nguy kịch</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">Lời nói</td><td>Câu dài</td><td>Thành câu</td><td class="bg-orange-50">Cụm từ</td><td class="bg-red-50">Từng từ / Im lặng</td></tr>
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">Tri giác</td><td>Tỉnh</td><td>Lo lắng</td><td class="bg-orange-50">Lú lẫn, ngủ gà</td><td class="bg-red-50">Hôn mê</td></tr>
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">Co kéo cơ HH</td><td>Không/Nhẹ</td><td>Rõ</td><td class="bg-orange-50">Rất nhiều</td><td class="bg-red-50">Thở nghịch thường</td></tr>
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">Tần số thở</td><td>16-20</td><td>>20</td><td class="bg-orange-50">25-35</td><td class="bg-red-50">>35 hoặc <10</td></tr>
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">Mạch (l/p)</td><td>60-90</td><td>100-120</td><td class="bg-orange-50">>120</td><td class="bg-red-50"><60, loạn nhịp</td></tr>
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">Huyết áp</td><td>Bình thường</td><td>Tăng nhẹ</td><td class="bg-orange-50">Tăng</td><td class="bg-red-50">Tụt / Trụy mạch</td></tr>
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">SpO₂ (%)</td><td>90-95</td><td><90</td><td class="bg-orange-50">85-87</td><td class="bg-red-50"><85</td></tr>
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">PaCO₂ (mmHg)</td><td><45</td><td>45-55</td><td class="bg-orange-50">55-65</td><td class="bg-red-50">>65</td></tr>
+                                <tr class="hover:bg-gray-50"> <td class="px-4 py-2 font-semibold">pH máu</td><td>>7.35</td><td>7.30-7.35</td><td class="bg-orange-50">7.25-7.30</td><td class="bg-red-50"><7.25</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 7: Management -->
+                <section id="section-7" class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-700">VII. Xử trí</h2>
+                     <div class="table-container">
+                        <table class="min-w-full divide-y divide-gray-200 searchable-table">
+                             <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-1/4">Biện pháp</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Chi tiết và Chỉ định</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Khai thông đường thở</td><td class="px-6 py-4">Lấy dị vật, hút đờm, đặt canuyn. Ưu tiên hàng đầu.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Liệu pháp Oxy</td><td class="px-6 py-4">Mục tiêu SpO₂ > 90% (88-92% ở COPD). Sử dụng gọng kính, mask đơn giản, mask có túi dự trữ, hoặc HFNC.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top text-green-600">NPPV (BiPAP)</td><td class="px-6 py-4"><strong>Lựa chọn hàng đầu</strong> cho đợt cấp COPD và phù phổi cấp. Chỉ định khi toan hô hấp (pH < 7.35), mệt cơ.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top text-red-600">Thông khí xâm nhập</td><td class="px-6 py-4">Chỉ định khi SHH nguy kịch, NPPV thất bại/chống chỉ định, mất khả năng bảo vệ đường thở, ngừng thở.</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="px-6 py-4 font-semibold align-top">Điều trị nguyên nhân</td><td class="px-6 py-4">Kháng sinh (nhiễm khuẩn), giãn phế quản (COPD/Hen), lợi tiểu (suy tim), dẫn lưu (tràn khí/dịch), giải độc.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="mt-12 text-center text-sm text-gray-500 italic">
+                <p>Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các hướng dẫn Y Khoa cập nhật.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('#nav-menu a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Search/Filter functionality
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('keyup', function() {
+            const filter = searchInput.value.toLowerCase();
+            const tables = document.querySelectorAll('.searchable-table');
+
+            tables.forEach(table => {
+                const rows = table.getElementsByTagName('tr');
+                for (let i = 0; i < rows.length; i++) {
+                    // Skip header rows
+                    if (rows[i].getElementsByTagName('th').length > 0) {
+                        continue;
+                    }
+                    
+                    const cells = rows[i].getElementsByTagName('td');
+                    let found = false;
+                    for (let j = 0; j < cells.length; j++) {
+                        if (cells[j]) {
+                            if (cells[j].innerText.toLowerCase().indexOf(filter) > -1) {
+                                found = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (found) {
+                        rows[i].style.display = "";
+                    } else {
+                        rows[i].style.display = "none";
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
+
